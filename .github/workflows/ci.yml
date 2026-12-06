@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: zk_bridge package
+        working-directory: packages/zk_bridge
+        run: |
+          dart pub get
+          dart analyze --fatal-infos
+          dart test
+
+      - name: Agent (Windows)
+        working-directory: apps/zk_agent
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+          flutter build windows --release
+
+      - name: Web demo
+        working-directory: apps/web_demo
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+          flutter build web --release
+
+      # The agent is built without the ZKTeco DLLs; add them on the target PC.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zk_agent-windows
+          path: apps/zk_agent/build/windows/x64/runner/Release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web_demo
+          path: apps/web_demo/build/web
