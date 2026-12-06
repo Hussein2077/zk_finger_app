@@ -1,0 +1,12 @@
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# ZKTeco SDK binaries are licensed by ZKTeco; each developer copies their own.
+apps/zk_agent/windows/zkfp/*.dll
+
+# Local agent settings (the committed one is zk_agent.example.json)
+zk_agent.json
+
+installer/Output/

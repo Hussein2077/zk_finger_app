@@ -1,0 +1,21 @@
+name: zk_bridge
+description: >-
+  Protocol and web client for the ZK Fingerprint Agent. A Flutter Web app uses
+  it to open short fingerprint sessions with the Windows agent on localhost.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+# Ranges are kept wide on purpose so the package drops into existing apps
+# without fighting their dependency versions.
+dependencies:
+  bloc: '>=8.1.0 <10.0.0'
+  dio: ^5.4.0
+  meta: ^1.15.0
+  web_socket_channel: '>=2.4.0 <4.0.0'
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.25.0
