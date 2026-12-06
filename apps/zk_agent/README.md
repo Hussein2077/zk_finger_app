@@ -1,17 +1,12 @@
 # zk_agent
 
-A new Flutter project.
+The ZK Fingerprint Agent for Windows. It owns the ZKTeco reader and serves fingerprint
+sessions on `http://127.0.0.1:8899`. See `docs/INTEGRATION_GUIDE.md` in the repository root.
 
-## Getting Started
+```powershell
+flutter run -d windows --dart-entrypoint-args=--mock   # no reader needed
+flutter build windows --release
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Code map: `lib/src/reader` (SDK, isolate, mock, reconnect), `lib/src/server` (HTTP/WebSocket,
+sessions, origin policy), `lib/src/ui` (cubit and status screen).

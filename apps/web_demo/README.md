@@ -1,17 +1,11 @@
 # zk_web_demo
 
-A new Flutter project.
+Flutter Web reference app for the ZK Fingerprint Agent: enroll admins, approve a refund with
+an admin's finger, and a raw capture. Start the agent first, then:
 
-## Getting Started
+```powershell
+flutter run -d chrome --web-port 5000
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+`lib/fingerprint/fingerprint_dialog.dart` and `lib/admin/admin_approval.dart` are the two files
+meant to be copied into a real app.
