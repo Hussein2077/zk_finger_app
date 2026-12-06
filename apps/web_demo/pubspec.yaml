@@ -1,0 +1,25 @@
+name: zk_web_demo
+description: >-
+  Flutter Web demo of admin approval by fingerprint through the ZK Fingerprint
+  Agent: enroll an admin, approve a protected action, raw capture.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.9.0
+  flutter_bloc: ^9.1.1
+  zk_bridge:
+    path: ../../packages/zk_bridge
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
