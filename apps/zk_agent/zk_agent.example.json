@@ -1,0 +1,8 @@
+{
+  "port": 8899,
+  "allowedOrigins": [
+    "https://erp.example.com"
+  ],
+  "matchThreshold": 50,
+  "mockReader": false
+}

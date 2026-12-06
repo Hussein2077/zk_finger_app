@@ -1,0 +1,30 @@
+name: zk_agent
+description: >-
+  ZK Fingerprint Agent. Windows app that owns the ZKTeco USB reader and serves
+  short fingerprint sessions to web apps over localhost HTTP + WebSocket.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ffi: ^2.1.4
+  flutter_bloc: ^9.1.1
+  shelf: ^1.4.2
+  shelf_router: ^1.1.4
+  shelf_web_socket: ^3.0.0
+  web_socket_channel: ^3.0.3
+  zk_bridge:
+    path: ../../packages/zk_bridge
+
+dev_dependencies:
+  dio: ^5.9.0
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
